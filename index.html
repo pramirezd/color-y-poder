@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color & Poder - Maquíllate desde tu esencia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4587a;
+            --secondary: #f4c2c2;
+            --accent: #8b4c6b;
+            --warm-pink: #f7e7e7;
+            --soft-rose: #faf5f5;
+            --text-dark: #3d2c2e;
+            --text-light: #6b5b5d;
+            --white: #ffffff;
+            --cream: #fefcfc;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --shadow-soft: 0 4px 20px rgba(212, 88, 122, 0.1);
+            --shadow-medium: 0 8px 30px rgba(212, 88, 122, 0.15);
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            background: linear-gradient(135deg, var(--soft-rose), var(--warm-pink));
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--soft-rose), var(--white));
+            padding: 10px 0 60px;
+            text-align: center;
+        }
+
+        .hero-header-image {
+            max-width: 100%;
+            height: auto;
+            width: 600px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            line-height: 1.2;
+            display: none; /* Oculto porque usaremos la imagen */
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-style: italic;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .hero-intro {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .hero-questions {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 40px auto;
+            max-width: 700px;
+            box-shadow: var(--shadow-soft);
+            border-left: 4px solid var(--primary);
+        }
+
+        .hero-questions .question-item {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-questions .question-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-emoji {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 35px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(212, 88, 122, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Experience List */
+        .experience-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .experience-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .experience-item::before {
+            content: "✅";
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Bonuses Section */
+        .bonuses {
+            background: linear-gradient(135deg, var(--warm-pink), var(--secondary));
+            padding: 60px 0;
+        }
+
+        .bonus-highlight {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .bonus-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .bonus-list li {
+            background: var(--soft-rose);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            font-weight: 500;
+        }
+
+        .deadline {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Event Details */
+        .event-details {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            margin: 50px auto;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .event-details h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 88, 122, 0.1);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* CTA Button */
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin: 30px auto;
+            transition: var(--transition);
+            box-shadow: var(--shadow-medium);
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(212, 88, 122, 0.25);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+            background: var(--soft-rose);
+        }
+
+        .whatsapp-note {
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial {
+            background: var(--soft-rose);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-family: var(--font-heading);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Bio Section */
+        .bio-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--warm-pink), var(--soft-rose));
+        }
+
+        .bio-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .bio-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 30px;
+        }
+
+        .bio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bio-text h3 {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .bio-text p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .bio-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #E4405F, #BC1E5C);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Final Message */
+        .final-message {
+            background: var(--white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .closing-text {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .signature {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-header-image {
+                width: 90%;
+                max-width: 400px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .features-grid,
+            .experience-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .bio-content {
+                padding: 30px 20px;
+            }
+            
+            .event-details,
+            .bonus-highlight {
+                margin: 30px 20px;
+                padding: 30px 20px;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            
+            .hero-questions .question-item {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card,
+        .testimonial,
+        .experience-item {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <img src="https://iili.io/FgyhU2R.png" alt="Color & Poder" class="hero-header-image">
+            <h1 class="hero-title">Color & Poder</h1>
+            <p class="hero-subtitle">Maquíllate desde tu esencia, lidera desde tu luz</p>
+            
+            <div class="hero-questions">
+                <div class="question-item">
+                    <span class="question-emoji">❓</span>
+                    <span>¿Alguna vez te has sentido desconectada de tu imagen?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-emoji">🤔</span>
+                    <span>¿Te ha pasado que te maquillas, pero no te reconoces?</span>
+                </div>
+                <div class="question-item">
+                    <span class="question-emoji">💭</span>
+                    <span>¿O que no sabes cómo mostrar tu esencia sin perder profesionalismo?</span>
+                </div>
+            </div>
+            
+            <div class="hero-intro">
+                <p>Este workshop es para ti, mujer real, líder, mamá, emprendedora, soñadora…</p>
+                <p>Que a veces se siente perdida entre rutinas, exigencias y pantallas, pero que desea volver a verse con amor y proyectar su poder con autenticidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">¿Qué hace único este taller?</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎨</span>
+                    <h3>Tus Colores Personales</h3>
+                    <p>Aprende a usar <strong>tus colores personales como herramienta de poder</strong> y descubre tu colorimetría única.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">✨</span>
+                    <h3>Maquillaje Consciente</h3>
+                    <p>Maquillaje práctico y real, desde tu esencia y con lo que ya tienes en casa.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">💫</span>
+                    <h3>Imagen Consciente</h3>
+                    <p>No es estética, es energía y autoestima. Conecta tu imagen exterior con tu poder interior.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <span class="feature-icon">🌸</span>
+                    <h3>Colorimetría Personal</h3>
+                    <p>Descubre tu <strong>colorimetría personal</strong> y cómo aplicarla a tu rostro para potenciar tu belleza natural.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" style="background: var(--soft-rose);">
+        <div class="container">
+            <h2 class="section-title">Lo que vivirás en esta experiencia</h2>
+            
+            <div class="experience-list">
+                <div class="experience-item">
+                    <p>Rutina de skincare para mujeres con poco tiempo</p>
+                </div>
+                <div class="experience-item">
+                    <p>Descubrimiento de tu paleta personal de colorimetría</p>
+                </div>
+                <div class="experience-item">
+                    <p>Clase práctica de automaquillaje (lleva tu cosmetiquero)</p>
+                </div>
+                <div class="experience-item">
+                    <p>Acceso a maquillaje profesional en sala</p>
+                </div>
+                <div class="experience-item">
+                    <p>Dinámicas de imagen consciente y poder interior</p>
+                </div>
+                <div class="experience-item">
+                    <p>Conexión con mujeres que, como tú, están construyendo sus sueños</p>
+                </div>
+                <div class="experience-item">
+                    <p>Coffee break y espacio de disfrute</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonuses Section -->
+    <section class="bonuses">
+        <div class="container">
+            <div class="bonus-highlight">
+                <h2 class="section-title" style="margin-bottom: 20px;">Bonos Exclusivos</h2>
+                <p class="deadline">Si te inscribes antes del 15 de agosto, recibes:</p>
+                
+                <ul class="bonus-list">
+                    <li>💝 Una <strong>paleta de sombras personalizada</strong> según tu colorimetría</li>
+                    <li>🎁 Regalo sorpresa el día del evento</li>
+                    <li>🎉 Participación en el <strong>sorteo de un pase gratuito</strong> para el próximo <strong>Taller de Estilo & Cuerpo Consciente</strong></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="section">
+        <div class="container">
+            <div class="event-details">
+                <h3>Detalles del Evento</h3>
+                <div class="detail-item">
+                    <span class="detail-label">Fecha:</span>
+                    <span class="detail-value">Viernes 23 de agosto</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hora:</span>
+                    <span class="detail-value">17:00 hrs</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Lugar:</span>
+                    <span class="detail-value">Academia Positive Models<br>Huérfanos 886, oficina 201</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Inversión:</span>
+                    <span class="detail-value price">$65.000</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Cupos limitados:</span>
+                    <span class="detail-value">Solo 15 mujeres</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <a href="https://wa.me/56946921617?text=Hola,%20quiero%20inscribirme%20al%20workshop%20Color%20y%20Poder%20y%20soy%20LÍDER" target="_blank" class="cta-button">
+                RESERVA TU CUPO AHORA
+            </a>
+            <p class="whatsapp-note">Haz clic y escribe la palabra <strong>LÍDER</strong> al WhatsApp para reservar tu lugar.</p>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimonios de transformación</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">Me sentía invisible. Mi imagen no reflejaba quién soy ni lo que valgo. Andrea me ayudó a descubrir mis colores, y con ellos, volví a verme con amor. Hoy me muestro en redes con seguridad, y eso cambió hasta mis ventas.</p>
+                    <p class="testimonial-author">Bárbara – dueña de tienda online</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">Creía que maquillarse era superficial. Este taller me mostró que puede ser un acto de amor propio y presencia. Mis colores me devuelven fuerza cada día frente al espejo.</p>
+                    <p class="testimonial-author">Beatriz – coach holística</p>
+                </div>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">Llegué por curiosidad, y me fui con una nueva versión de mí. Ya no me maquillo para gustar. Me maquillo para expresarme. Para recordarme lo poderosa que soy.</p>
+                    <p class="testimonial-author">Romina – emprendedora creativa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bio Section -->
+    <section class="bio-section">
+        <div class="container">
+            <div class="bio-content">
+                <div class="bio-image">
+                    <img src="https://iili.io/Fr9fSv1.png" alt="Andrea González">
+                </div>
+                <div class="bio-text">
+                    <h3>Andrea González C.</h3>
+                    <p><strong>Coach de Imagen & Sanación 🌷</strong></p>
+                    <p>Cosmetóloga certificada, maquilladora consciente, terapeuta holística y fundadora de Andre.Imagen y Sanación.</p>
+                    <p>He acompañado a decenas de mujeres a reconectar con su esencia a través del espejo. Creo en una imagen real, poderosa y con propósito.</p>
+                    <p>Hoy quiero ayudarte a liderar desde tu color, tu rostro y tu verdad.</p>
+                    
+                    <div class="bio-buttons">
+                        <a href="https://wa.me/56946921617" target="_blank" class="btn-contact">
+                            📱 Contactar por WhatsApp
+                        </a>
+                        <a href="https://instagram.com/andre.imagenysanacion" target="_blank" class="btn-instagram">
+                            📸 Seguir en Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="final-message">
+        <div class="container">
+            <p class="closing-text">
+                Este taller no es solo para "verte bonita".<br>
+                Es para recordarte quién eres, y ayudarte a brillar con autenticidad en tu vida y en tu emprendimiento.
+            </p>
+            <p class="signature">
+                Con amor,<br>Andrea 💖<br>Fundadora de Andre.Imagen y Sanación
+            </p>
+        </div>
+    </section>
+</body>
+</html>
